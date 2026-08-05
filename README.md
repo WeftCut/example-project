@@ -42,7 +42,7 @@ The scenes are synthetic; each carries a feature the brief forces the agent to h
 | [`lakeside.mp4`](footage/lakeside.mp4) | Dusk mirror-lake, moon, shimmer path, reeds, calm pad | Static frame, hard to hide a bad cut in | wipe transition as the incoming layer |
 | [`embers.mp4`](footage/embers.mp4) | Bokeh embers over an off-frame fire, crackle bed | Audio floor below −45 dBFS from **4.010667 s to 7.210729 s** (3.200063 s) | `detect_silences` → trim/split |
 
-Both planted features are verifiable before you start:
+The stream spec and the planted silence are verifiable before you start:
 
 ```sh
 ffprobe -v error -select_streams v:0 \
@@ -59,8 +59,8 @@ ffmpeg -hide_banner -i footage/embers.mp4 -af silencedetect=noise=-45dB:d=0.3 -f
 
 | Requirement | Detail |
 | --- | --- |
-| WeftCut | Build from `main` per [`docs/setup.md`](https://github.com/UncleChair/WeftCut/blob/main/docs/setup.md): `npm install && npm run bootstrap && npm run dev`. The MCP catalog's schema typing landed 2026-08-04 — on older builds, clients coerce untyped nested fields to `type: string` and nested payloads arrive as JSON-encoded strings. |
-| Project state | A new project, empty timeline. It seeds the two role-stamped, non-removable tracks the brief targets: `A roll` and `B roll`. |
+| WeftCut | Build from `main` per [`docs/setup.md`](https://github.com/UncleChair/WeftCut/blob/main/docs/setup.md): `npm install && npm run bootstrap && npm run dev`. The MCP tool catalog's schema typing landed on 2026-08-04 — on older builds, clients coerce untyped nested fields to `type: string` and nested payloads arrive as JSON-encoded strings. |
+| Project state | A new project, empty timeline — already carrying the two role-stamped, non-removable tracks the brief targets: `A roll` and `B roll`. |
 | Agent client | Any streamable-HTTP MCP client — Claude Code, Codex, Cursor, Claude Desktop, or your own. |
 | Paths | The brief addresses clips by absolute path; substitute `<REPO>` with your clone's absolute path (forward slashes are fine on Windows). |
 
@@ -70,8 +70,8 @@ WeftCut hosts the MCP server in the Electron main process: streamable HTTP on
 `http://127.0.0.1:<auto-port>/mcp`, one session per `initialize` (`Mcp-Session-Id`
 header), a 32-byte bearer enforced on every request, and DNS-rebinding protection
 pinned to the loopback bind. Port and token persist in `<userData>/mcp_auth.json`,
-so a saved snippet keeps working across restarts. **Settings → Agent** reveals both
-and emits a ready-to-paste snippet per client.
+so a saved snippet keeps working across restarts. **Settings → Agent** shows both and
+generates a ready-to-paste snippet per client.
 
 | Client | Config file | Server entry shape |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ and emits a ready-to-paste snippet per client.
 }
 ```
 
-The bearer is a live capability on the running editor. `.gitignore` already excludes
+The bearer is live control over the running editor. `.gitignore` already excludes
 `weftcut-mcp.json` and `.mcp.json`; rotate it from the same panel if it leaks.
 
 ## Execution
@@ -131,7 +131,7 @@ Surface exercised: `import_media`, `add_video_layer`, `trim_layer`, `update_laye
 `smooth_keyframes`, `get_param_track`, `set_param_track`, `add_effect`,
 `update_effect`, `detect_silences`, `apply_subtitles`, `add_marker`, `checkpoint`.
 
-Editorial choices are non-deterministic across runs. For reference, that run cut
+Editorial choices vary from run to run. For reference, that run cut
 aurora at `src_in_us = 3_000_000 → src_out_us = 8_800_000` (containing the meteor),
 with an 800 ms crossfade and a 700 ms wipe.
 
@@ -152,8 +152,8 @@ app's project panel). Each row is an assertion, not an impression.
 | 8 | Marker and checkpoint | `markers[]` contains `{t_us: 0, label: "Agent cut v1", color: {…}}`; `project://history` lists a checkpoint of the same name | Marker on the ruler at 0; the checkpoint in history |
 | — | The silence catch | The embers layer's `[src_in_us, src_out_us)` must not fall inside `[4_010_667, 7_210_729)` µs | Audible crackle on the accent — no dead air |
 
-An empty `effects[].params` on row 2 is the interesting failure: a patch the server
-accepted but never applied. Anything that doesn't hold is worth filing at
+An empty `effects[].params` on row 2 is the interesting failure mode: a patch the
+server accepted but never applied. Anything that doesn't hold is worth filing at
 [UncleChair/WeftCut/issues](https://github.com/UncleChair/WeftCut/issues) with the
 agent transcript and the app's log console output. The homepage replays the original
 session with its full tool-call trace if you want a side-by-side.
