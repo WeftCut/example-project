@@ -6,9 +6,6 @@ table for checking the resulting project state against the claim.
 
 <p align="center">
   <img src="footage/preview.webp" width="860" alt="2x2 contact sheet of the four source clips: aurora, ridgeline, lakeside, embers">
-  <br>
-  <sub>The first 8 s of each source clip, 2&times;2, 12 fps, silent
-  (<code>footage/preview.webp</code>, derived). Masters in <a href="footage/"><code>footage/</code></a>.</sub>
 </p>
 
 <p align="center"><strong><a href="README.zh-CN.md">简体中文文档 →</a></strong></p>

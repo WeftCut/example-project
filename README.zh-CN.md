@@ -6,9 +6,6 @@
 
 <p align="center">
   <img src="footage/preview.webp" width="860" alt="四段素材的 2x2 预览：aurora、ridgeline、lakeside、embers">
-  <br>
-  <sub>四段素材各取前 8 秒，2&times;2 拼贴，12 fps，无声
-  （<code>footage/preview.webp</code>，派生文件）。原始素材在 <a href="footage/"><code>footage/</code></a>。</sub>
 </p>
 
 <p align="center"><strong><a href="README.md">English →</a></strong></p>
