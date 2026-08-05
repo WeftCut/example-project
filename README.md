@@ -1,48 +1,42 @@
 # WeftCut example project — "Aurora Ridge"
 
-A reproducible MCP editing fixture: four synthetic source clips, the verbatim brief
-that drove the agent session on [weftcut.com](https://weftcut.com), and an assertion
-table for checking the resulting project state against the claim.
+A reproducible MCP editing exercise: four video clips, the verbatim prompt behind the
+agent session on the [weftcut.com](https://weftcut.com/#demo) homepage, and a checklist.
 
 <p align="center">
-  <img src="footage/preview.webp" width="860" alt="2x2 contact sheet of the four source clips: aurora, ridgeline, lakeside, embers">
+  <img src="footage/preview.webp" width="860" alt="Preview of the four source clips: aurora, ridgeline, lakeside, embers">
 </p>
 
 <p align="center"><strong><a href="README.zh-CN.md">简体中文文档 →</a></strong></p>
 
-**Claim under test.** A headless agent, driving [WeftCut](https://github.com/UncleChair/WeftCut)
-exclusively through its MCP tool surface, assembles a 15 s / 1920&times;1080 / 30 fps
-sequence in a single pass with no human input on the timeline: a three-act A roll,
-two transitions, keyframed opacity and scale param tracks, a blur effect, a motif
-with typed props, three subtitle layers, a silence-driven trim, a marker and a
-checkpoint. This repository is the fixture set for reproducing that run locally and
-verifying the output against the project document.
+**What this verifies.** An agent drives the app through MCP tools alone, with no human
+intervention, and in a single pass reproduces something close to the homepage session.
 
 ## Contents
 
 | Path | Description |
 | --- | --- |
-| `footage/*.mp4` | 4 source clips — identical stream spec, one planted feature each |
-| `footage/preview.webp` | derived contact sheet (960&times;540, 12 fps, animated) — documentation only |
-| `prompts/aurora-ridge.md` | the brief, verbatim from the recorded session; `<REPO>` is the only placeholder |
+| `footage/*.mp4` | 4 source clips — identical stream spec, one thing to check in each |
+| `footage/preview.webp` | the clip preview used in this document |
+| `prompts/aurora-ridge.md` | the prompt from the agent session; substitute the `<REPO>` placeholder |
 | `prompts/aurora-ridge.zh-CN.md` | the same brief, Simplified Chinese |
-| `weftcut-mcp.example.json` | MCP client config template (streamable HTTP + bearer) |
-| `tools/scenes.html` | the deterministic renderer the clips were rasterized from |
+| `weftcut-mcp.example.json` | MCP client config template |
+| `tools/scenes.html` | where the clips came from |
 
 ## Source media
 
 Every clip: `mov,mp4` container, `h264` High@4.0 `yuvj420p` 1920&times;1080 @ 30/1 fps,
 300 frames, 10.000 s, `aac` LC 48 kHz stereo ~161 kb/s. Video bitrates 0.68–2.09 Mb/s.
-The scenes are synthetic; each carries a feature the brief forces the agent to handle.
+The scenes are synthetic, and each one hides something the agent has to handle.
 
-| Clip | Scene | Planted feature | Exercises |
-| --- | --- | --- | --- |
-| [`aurora.mp4`](footage/aurora.mp4) | Aurora curtains over a ridge, seeded starfield, ambient pad | Meteor streak, source-relative **6.20 s – 7.00 s** | deliberate in/out point selection |
-| [`ridgeline.mp4`](footage/ridgeline.mp4) | Sunrise behind layered ridges, mist, birds, swelling pad | Continuous slow motion, no cut points | `scale_x`/`scale_y` param tracks (push-in) |
-| [`lakeside.mp4`](footage/lakeside.mp4) | Dusk mirror-lake, moon, shimmer path, reeds, calm pad | Static frame, hard to hide a bad cut in | wipe transition as the incoming layer |
-| [`embers.mp4`](footage/embers.mp4) | Bokeh embers over an off-frame fire, crackle bed | Audio floor below −45 dBFS from **4.010667 s to 7.210729 s** (3.200063 s) | `detect_silences` → trim/split |
+| Clip | Scene | Exercises |
+| --- | --- | --- |
+| [`aurora.mp4`](footage/aurora.mp4) | Aurora curtains over a ridge, seeded starfield, ambient audio; a meteor streak at **6.20 s – 7.00 s** source-relative | precision of the in and out points |
+| [`ridgeline.mp4`](footage/ridgeline.mp4) | Sunrise behind layered ridges, drifting mist, birds, swelling warm ambient audio | `scale_x`/`scale_y` param tracks (clip scaling) |
+| [`lakeside.mp4`](footage/lakeside.mp4) | Dusk mirror-lake, full moon, moonlight path on the water, foreground reeds, calm ambient audio | wipe transition |
+| [`embers.mp4`](footage/embers.mp4) | Bokeh embers above an off-frame fire, crackling audio that drops below −45 dBFS from **4.010667 s to 7.210729 s** (3.200063 s) | silence detection and trimming |
 
-The stream spec and the planted silence are verifiable before you start:
+Checking the clip spec and those timestamps:
 
 ```sh
 ffprobe -v error -select_streams v:0 \
@@ -59,45 +53,20 @@ ffmpeg -hide_banner -i footage/embers.mp4 -af silencedetect=noise=-45dB:d=0.3 -f
 
 | Requirement | Detail |
 | --- | --- |
-| WeftCut | Build from `main` per [`docs/setup.md`](https://github.com/UncleChair/WeftCut/blob/main/docs/setup.md): `npm install && npm run bootstrap && npm run dev`. The MCP tool catalog's schema typing landed on 2026-08-04 — on older builds, clients coerce untyped nested fields to `type: string` and nested payloads arrive as JSON-encoded strings. |
-| Project state | A new project, empty timeline — already carrying the two role-stamped, non-removable tracks the brief targets: `A roll` and `B roll`. |
-| Agent client | Any streamable-HTTP MCP client — Claude Code, Codex, Cursor, Claude Desktop, or your own. |
-| Paths | The brief addresses clips by absolute path; substitute `<REPO>` with your clone's absolute path (forward slashes are fine on Windows). |
+| WeftCut | Any recent build of the app that launches. |
+| Project state | A new project with an empty timeline. |
+| Agent client | Any MCP client that speaks streamable HTTP — Codex, Claude Code, Cursor, or your own. |
+| Paths | The brief addresses clips by absolute path; replace `<REPO>` with the absolute path of your clone. |
 
-## Transport and auth
+## Connecting the agent
 
-WeftCut hosts the MCP server in the Electron main process: streamable HTTP on
-`http://127.0.0.1:<auto-port>/mcp`, one session per `initialize` (`Mcp-Session-Id`
-header), a 32-byte bearer enforced on every request, and DNS-rebinding protection
-pinned to the loopback bind. Port and token persist in `<userData>/mcp_auth.json`,
-so a saved snippet keeps working across restarts. **Settings → Agent** shows both and
-generates a ready-to-paste snippet per client.
-
-| Client | Config file | Server entry shape |
-| --- | --- | --- |
-| Claude Code / Claude Desktop | `.mcp.json` (project) or `~/.claude.json` | `{"type":"http","url":…,"headers":{"Authorization":"Bearer …"}}` — a `url` entry without `type` is an error |
-| Cursor | `~/.cursor/mcp.json` or `.cursor/mcp.json` | `url` + `headers`, no `type` field |
-| Codex | `~/.codex/config.toml` | `[mcp_servers.weftcut]` table with `url` + `http_headers` |
-
-```json
-{
-  "mcpServers": {
-    "weftcut": {
-      "type": "http",
-      "url": "http://127.0.0.1:50831/mcp",
-      "headers": { "Authorization": "Bearer 8f3a…" }
-    }
-  }
-}
-```
-
-The bearer is live control over the running editor. `.gitignore` already excludes
-`weftcut-mcp.json` and `.mcp.json`; rotate it from the same panel if it leaks.
+**Settings → Agent** — copy the prompt from there and let the agent connect itself, or
+write your client's MCP config file by hand.
 
 ## Execution
 
 Substitute `<REPO>` in `prompts/aurora-ridge.md` (or the `zh-CN` variant) and hand
-everything below the divider to the agent. The recorded session ran headless:
+everything below the divider to the agent. Claude Code as an example:
 
 ```sh
 claude -p "$(cat prompts/aurora-ridge.md)" \
@@ -108,65 +77,56 @@ claude -p "$(cat prompts/aurora-ridge.md)" \
 
 | Flag | Effect |
 | --- | --- |
-| `--strict-mcp-config` | Ignores user- and project-level MCP servers; the run sees only `weftcut`. |
-| `--allowedTools "mcp__weftcut"` | Removes Bash/Read/Write/Web — the editor is the agent's only effector, so nothing off-timeline can fake the result. |
-| `--max-turns 80` | Headroom over the brief's ~40-call budget. |
+| `--strict-mcp-config` | Ignores user- and project-level MCP servers; only `weftcut` is used. |
+| `--allowedTools "mcp__weftcut"` | Turns off Bash/Read/Write/Web — the editor is the only thing the agent can act on, so no other tool can route around it. |
+| `--max-turns 80` | The brief takes roughly 40 calls; leave more headroom if you like. |
 
-Every call lands on the live timeline; the app's log console tags each mutation with
-its `Actor` (`User` vs `Agent { client }`).
+Every MCP tool call lands on the timeline live, and the app's log console records it.
 
 ## Reference run
 
-Claude Code on Opus, single pass, no intervention:
+Claude Code + Opus:
 
 | Metric | Value |
 | --- | --- |
 | `mcp__weftcut__*` tool calls | 38 |
 | Resource reads (`project://tracks`, `project://current`) | 5 |
-| Structured tool errors, all self-corrected | 3 |
+| Structured tool errors (self-corrected) | 3 |
 | Output | 15.000 s sequence, 3 A-roll acts + 1 B-roll accent + motif + 3 captions |
 
-Surface exercised: `import_media`, `add_video_layer`, `trim_layer`, `update_layer`,
+Tools called: `import_media`, `add_video_layer`, `trim_layer`, `update_layer`,
 `update_layer_params`, `add_transition`, `list_motifs`, `add_motif`, `set_keyframe`,
 `smooth_keyframes`, `get_param_track`, `set_param_track`, `add_effect`,
 `update_effect`, `detect_silences`, `apply_subtitles`, `add_marker`, `checkpoint`.
 
-Editorial choices vary from run to run. For reference, that run cut
+Editorial choices differ a little from agent to agent and run to run. This run cut
 aurora at `src_in_us = 3_000_000 → src_out_us = 8_800_000` (containing the meteor),
 with an 800 ms crossfade and a 700 ms wipe.
 
-## Verification matrix
+## Verification checklist
 
-Read the result back with the `project://current` resource (any MCP client, or the
-app's project panel). Each row is an assertion, not an impression.
+| # | Requirement | What you should see |
+| --- | --- | --- |
+| 1 | Three acts, all on A roll, ~5 s each, starting at 0 | `A roll` holds exactly 3 video layers in sequence, adjacent acts joined by a transition, total ≤ 16 s |
+| 2 | embers accent on B roll: eased fade + gentle blur | The clip layer on B roll has at least 3 opacity keyframes, fully transparent at both ends, eased on both ramps, and carries a blur effect |
+| 3 | Crossfade first, then a directional wipe | A transition badge on each of the two A-roll cuts |
+| 4 | Lower third | A Motif layer on the timeline, placed on an auto-created `Overlay` track, rendering the briefed strings in the accent colour |
+| 5 | Push-in across act two | That layer has `X`/`Y` scale keyframe lanes; the preview pushes in slowly |
+| 6 | Three captions | 3 text layers on an auto-created track, each with different content, non-overlapping spans across the 15 s |
+| 7 | Scene labels on the clip layers | Layer names read as scenes, not filenames or anything else |
+| 8 | Marker + checkpoint | A marker on the ruler at 0; a checkpoint in history |
+| — | Silence | Audible crackle on the embers accent — no silent gap |
 
-| # | Requirement | Assertion on `project://current` | Observable in the UI |
-| --- | --- | --- | --- |
-| 1 | Three acts, A roll, ~5 s each, from 0 | `A roll` holds exactly 3 layers with `params.kind == "VideoClip"`; `t_start_us` ascends from `0`; final `t_end_us` ≤ `16_000_000`; adjacent acts overlap by exactly the transition `duration_us` | Three contiguous clips on A roll, total ≤ 16 s |
-| 2 | Embers accent on B roll: eased fade, gentle blur | The B-roll clip layer has `params.opacity.mode == "Keyframed"` with ≥ 3 keyframes, endpoints `value == 0`, and non-`Linear` `interp.kind` on the ramps; `effects[]` contains `kind == "blur"` with `params.strength == {"mode":"Static","value":N}` | Opacity lane shows eased keyframes at both ends; the effect card exposes a non-default strength |
-| 3 | Crossfade, then a directional wipe | `transitions[]` has length 2: `kind.kind == "Crossfade"`, then `kind.kind == "Wipe"` with a `direction` | Two transition badges on the A-roll cuts |
-| 4 | Lower third with typed props | A `params.kind == "Motif"` layer with `motif_id == "lower-third"` and `props` = `{title:"Aurora Ridge", subtitle:"Cut by an agent over MCP", accent:"#6696E6"}`; it lands on an auto-created `Overlay` track | The motif renders the briefed strings in the accent colour |
-| 5 | Push-in across act two | That layer's `params.transform.scale_x.mode == "Keyframed"`, `1 → 1.06`, matched on `scale_y` | `scale_x`/`scale_y` keyframe lanes; the preview pushes in |
-| 6 | Three captions, spread out | Three `params.kind == "Text"` layers on an auto-created `Captions` track, distinct `content`, non-overlapping spans across the 15 s | Subtitles distributed along the timeline, not stacked at 0 |
-| 7 | Scene labels on the clip layers | The three A-roll clip layers carry non-null `label` strings; paired audio layers legitimately keep `label: null` | Layer names read as scenes, not filenames or uuids |
-| 8 | Marker and checkpoint | `markers[]` contains `{t_us: 0, label: "Agent cut v1", color: {…}}`; `project://history` lists a checkpoint of the same name | Marker on the ruler at 0; the checkpoint in history |
-| — | The silence catch | The embers layer's `[src_in_us, src_out_us)` must not fall inside `[4_010_667, 7_210_729)` µs | Audible crackle on the accent — no dead air |
-
-An empty `effects[].params` on row 2 is the interesting failure mode: a patch the
-server accepted but never applied. Anything that doesn't hold is worth filing at
-[UncleChair/WeftCut/issues](https://github.com/UncleChair/WeftCut/issues) with the
-agent transcript and the app's log console output. The homepage replays the original
-session with its full tool-call trace if you want a side-by-side.
+If anything doesn't match, you're welcome to raise it at
+[UncleChair/WeftCut/issues](https://github.com/UncleChair/WeftCut/issues) with the agent
+transcript and the app's log console output. You can also compare against the replay and
+tool-call trace on the homepage.
 
 ## Media provenance
 
-`tools/scenes.html` draws each scene as a pure function of time — `draw(t)`, scene
-selected by URL hash — onto a 1920&times;1080 canvas, using seeded mulberry32 PRNG and
-cosine-interpolated value noise, so frame *n* always rasterizes identically. The
-frames were captured in a browser and muxed with ffmpeg over synthesized ambient
-pads; the embers bed has the 3.2 s dead-air window spliced in deliberately. No
-sampled footage, no third-party audio — the clips carry this repository's license.
+Captured frame by frame from `tools/scenes.html`, then muxed with ffmpeg over
+synthesized ambient audio. No sampled footage and no third-party audio.
 
 ## License
 
-MIT, footage included. See [LICENSE](LICENSE).
+MIT; everything in the repository falls under the same license. See [LICENSE](LICENSE).
