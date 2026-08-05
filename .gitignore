@@ -1,0 +1,3 @@
+# Your own MCP config carries a live bearer token for the editor — keep it local.
+weftcut-mcp.json
+.mcp.json
