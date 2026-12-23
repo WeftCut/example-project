@@ -1,0 +1,6 @@
+# sources, fonts and renders stay local (see build/fetch-sources.sh)
+src/
+work/
+out/
+fonts/
+music/*.ogg
