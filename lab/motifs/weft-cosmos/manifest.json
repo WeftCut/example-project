@@ -1,0 +1,26 @@
+{
+  "name": "Weft Cosmos",
+  "size": [1920, 1080],
+  "default_duration_s": 10,
+  "max_duration_prop": "duration_s",
+  "graphic_role": "title",
+  "fonts": [
+    { "family": "Cormorant Garamond", "file": "CormorantGaramond-Light.woff2", "weight": 300 },
+    { "family": "Cormorant Garamond", "file": "CormorantGaramond-LightItalic.woff2", "weight": 300, "style": "italic" }
+  ],
+  "props_schema": {
+    "duration_s": { "type": "number", "default": 10, "min": 6, "max": 30 },
+    "title": { "type": "string", "default": "WEFTCUT", "max_length": 40 },
+    "tagline": { "type": "string", "default": "every scale, woven together", "max_length": 80 },
+    "warp": { "type": "color", "default": "#E8E2D4" },
+    "weft": { "type": "color", "default": "#F2B45A" },
+    "core": { "type": "color", "default": "#FFD49A" },
+    "arms": { "type": "color", "default": "#7D93FF" },
+    "dust": { "type": "color", "default": "#B07CFF" },
+    "seed": { "type": "number", "default": 7, "min": 0, "max": 9999 },
+    "density": { "type": "number", "default": 1, "min": 0.25, "max": 2 },
+    "cue_galaxy_s": { "type": "number", "default": 3.9, "min": 1, "max": 20 },
+    "cue_title_s": { "type": "number", "default": 6.4, "min": 0, "max": 28 },
+    "exit": { "type": "enum", "options": ["none", "fade"], "default": "none" }
+  }
+}

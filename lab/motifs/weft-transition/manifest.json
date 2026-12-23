@@ -1,0 +1,16 @@
+{
+  "name": "Weft Transition",
+  "size": [1920, 1080],
+  "default_duration_s": 1.2,
+  "max_duration_prop": "duration_s",
+  "graphic_role": "transition",
+  "props_schema": {
+    "duration_s": { "type": "number", "default": 1.2, "min": 0.6, "max": 3 },
+    "direction": { "type": "enum", "options": ["left_to_right", "right_to_left"], "default": "left_to_right" },
+    "weft": { "type": "color", "default": "#F2B45A" },
+    "warp": { "type": "color", "default": "#E8E2D4" },
+    "ground": { "type": "color", "default": "#08070B" },
+    "thread_px": { "type": "number", "default": 12, "min": 6, "max": 40 },
+    "seed": { "type": "number", "default": 3, "min": 0, "max": 9999 }
+  }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; } canvas { display: block; }</style>
+</head><body>
+<canvas id="c"></canvas>
+<script>
+// Weft Transition: a sheet of woven cloth sweeps across and wipes away.
+// Place it on a track above a cut between two clips, centred on the cut:
+// the leading edge covers the outgoing clip, the frame is fully woven at the
+// layer's midpoint (where the cut sits), and the trailing edge unravels to
+// reveal the incoming clip. Transparent everywhere the cloth is not.
+//
+// Each row of weft is its own thread: its head (a glowing shuttle) and its
+// tail run on staggered clocks, so the edges are ragged diagonals rather than
+// a straight wipe. Every frame is a closed-form function of t.
+const canvas = document.getElementById('c'), g = canvas.getContext('2d');
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const easeInOut = (x) => { const u = clamp01(x); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+let S = null;
+
+// One repeat of the cloth: fine luminous weft rows on a dark ground, crossed by
+// sparser warp threads. Each thread is drawn with a ground-coloured outline
+// first, so whichever is drawn later cuts a gap in the other: weft row j passes
+// over warp i where i + j is even, under it otherwise.
+const WARP_EVERY = 5; // weft rows per warp spacing
+function weaveTile(cell, p) {
+  const tw = cell * WARP_EVERY * 2, th = cell * 2;
+  const tile = document.createElement('canvas'); tile.width = tw; tile.height = th;
+  const t = tile.getContext('2d'), core = Math.max(1, cell * 0.16), edge = cell * 0.5;
+  t.fillStyle = p.ground; t.fillRect(0, 0, tw, th);
+  const line = (x0, y0, x1, y1, color) => {
+    t.strokeStyle = p.ground; t.lineWidth = edge; t.beginPath(); t.moveTo(x0, y0); t.lineTo(x1, y1); t.stroke();
+    t.globalAlpha = 0.12; t.strokeStyle = color; t.lineWidth = core * 3; t.beginPath(); t.moveTo(x0, y0); t.lineTo(x1, y1); t.stroke();
+    t.globalAlpha = 0.42; t.lineWidth = core; t.stroke(); t.globalAlpha = 1; // dim at rest; the sweep's light brings it up
+  };
+  const warpX = (i) => cell * WARP_EVERY * (i + 0.5), rowY = (j) => cell * (j + 0.5);
+  for (let i = 0; i < 2; i++) line(warpX(i), 0, warpX(i), th, p.warp);
+  for (let j = 0; j < 2; j++) line(0, rowY(j), tw, rowY(j), p.weft);
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+    if ((i + j) % 2 === 0) continue; // weft already on top here
+    line(warpX(i), rowY(j) - cell * 0.5, warpX(i), rowY(j) + cell * 0.5, p.warp);
+  }
+  return tile;
+}
+
+motif.define({
+  async setup(p, ctx) {
+    canvas.width = ctx.width; canvas.height = ctx.height;
+    const u = ctx.width / 1920, cell = Math.max(4, Math.round(p.thread_px * u));
+    const rand = ctx.random('weft-transition:' + p.seed);
+    const rows = Math.ceil(ctx.height / cell) + 1;
+    // Per-row clock offsets: a diagonal (top rows lead) plus a little jitter.
+    const lag = Array.from({ length: rows }, (_, j) => 0.16 * (j / rows) + 0.06 * rand()); // <= 0.22, so every row covers the frame at x = 0.5
+    const gain = Array.from({ length: rows }, () => Math.pow(rand(), 3)); // a few rows run brighter
+    S = { p, u, cell, rows, lag, gain, pattern: g.createPattern(weaveTile(cell, p), 'repeat') };
+  },
+  frame(t, ctx) {
+    const { p, u, cell, rows, lag, gain, pattern } = S, W = ctx.width;
+    const x = t / ctx.duration; // 0..1 over the layer
+    g.clearRect(0, 0, W, ctx.height);
+    g.save();
+    if (p.direction === 'right_to_left') { g.translate(W, 0); g.scale(-1, 1); }
+    // The cloth drifts slightly with the sweep, so it reads as fabric, not a stencil.
+    const drift = (x * 0.35 * W) % (cell * WARP_EVERY * 2);
+    for (let j = 0; j < rows; j++) {
+      const span = W * 1.12, y = j * cell;
+      const head = -0.06 * W + span * easeInOut((x - lag[j]) / 0.28);
+      const tail = -0.06 * W + span * easeInOut((x - 0.5 - lag[j]) / 0.28);
+      if (head <= tail) continue;
+      g.save();
+      g.translate(drift, 0);
+      g.fillStyle = pattern; g.fillRect(tail - drift, y, head - tail, cell + 1);
+      g.restore();
+      if (gain[j] > 0.05) { // brighter rows: an extra glow line over the pattern
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.5 * gain[j];
+        g.fillStyle = p.weft; g.fillRect(tail, y + cell * 0.38, head - tail, cell * 0.24);
+        g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+      }
+      // Light rides the edges: the fresh weft behind each shuttle and the loose
+      // end at the tail glow, the middle of the sheet stays dark for the cut.
+      g.globalCompositeOperation = 'lighter';
+      const runL = 0.3 * W, run = g.createLinearGradient(head - runL, 0, head, 0);
+      run.addColorStop(0, 'rgba(0,0,0,0)'); run.addColorStop(1, p.weft);
+      g.fillStyle = run; g.fillRect(Math.max(tail, head - runL), y + cell * 0.36, Math.min(runL, head - tail), cell * 0.28);
+      const backL = 0.14 * W, back = g.createLinearGradient(tail, 0, tail + backL, 0);
+      back.addColorStop(0, p.warp); back.addColorStop(1, 'rgba(0,0,0,0)');
+      g.globalAlpha = 0.6; g.fillStyle = back; g.fillRect(tail, y + cell * 0.4, Math.min(backL, head - tail), cell * 0.2); g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+      // Leading shuttle: a glowing tip.
+      if (head < W * 1.04) {
+        const glow = g.createRadialGradient(head, y + cell / 2, 0, head, y + cell / 2, cell * 1.6);
+        glow.addColorStop(0, 'rgba(255,240,210,0.9)'); glow.addColorStop(1, 'rgba(255,190,90,0)');
+        g.fillStyle = glow; g.fillRect(head - cell * 1.6, y - cell * 1.1, cell * 3.2, cell * 3.2);
+      }
+      // Trailing edge: the weft frays out as a thin loose thread before the cloth ends.
+      if (tail > -0.04 * W && tail < W) {
+        const fray = (40 + 50 * lag[j] / 0.22) * u;
+        const loose = g.createLinearGradient(tail - fray, 0, tail, 0);
+        loose.addColorStop(0, 'rgba(242,180,90,0)'); loose.addColorStop(1, p.weft);
+        g.fillStyle = loose; g.fillRect(tail - fray, y + cell * 0.42, fray, Math.max(1, cell * 0.16));
+      }
+    }
+    // A silk sheen travels with the sweep, lighting only the cloth (source-atop).
+    g.globalCompositeOperation = 'source-atop';
+    const sx = -0.3 * W + 1.6 * W * x, sheen = g.createLinearGradient(sx - 0.35 * W, 0, sx + 0.35 * W, ctx.height * 0.4);
+    sheen.addColorStop(0, 'rgba(255,230,190,0)'); sheen.addColorStop(0.5, 'rgba(255,230,190,0.12)'); sheen.addColorStop(1, 'rgba(255,230,190,0)');
+    g.fillStyle = sheen; g.fillRect(0, 0, W, ctx.height);
+    g.globalCompositeOperation = 'source-over';
+    g.restore();
+  },
+});
+</script>
+</body></html>

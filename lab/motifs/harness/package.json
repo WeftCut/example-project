@@ -1,0 +1,14 @@
+{
+  "name": "weft-motif-harness",
+  "private": true,
+  "type": "module",
+  "description": "Renders WeftCut Motifs headless with the app's Motif runtime, for previews outside the app.",
+  "scripts": {
+    "runtime": "node build-runtime.mjs",
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2",
+    "playwright": "1.63.0"
+  }
+}
