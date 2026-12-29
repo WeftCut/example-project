@@ -1,7 +1,8 @@
 # WeftCut 示例项目
 
-[WeftCut](https://weftcut.com) 的示例项目，以及 app 为它们下载的文件。每个示例一个目录；
-工程包（`.wcpk`）太大，放在 release 里。
+[WeftCut](https://weftcut.com) 的示例项目，以及 app 为它们下载的文件。每个示例一个目录，里面放展开的工程；
+推送 `<示例>-v<n>` 形式的 tag 时，workflow 会把它们打成 `.wcpk` 放进 release
+（`.github/workflows/release.yml`、`tools/pack-wcpk.mjs`）。
 
 <p align="center"><strong><a href="README.md">English →</a></strong></p>
 

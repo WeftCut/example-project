@@ -7,19 +7,19 @@
 
 ## 两个工程
 
-| 工程包 | 内容 |
-| --- | --- |
-| `Threads.wcpk` | 剪好的成片，可以直接看，也可以拆开研究。 |
-| `Threads-materials.wcpk` | 同样的素材、音乐和 Motif（`weft-cosmos`、`weft-loom`、`weft-type`），时间线是空的，留给你的 agent 来剪。 |
+| 目录 | 工程包 | 内容 |
+| --- | --- | --- |
+| [`threads/`](threads/) | `Threads.wcpk` | 剪好的成片，可以直接看，也可以拆开研究。 |
+| [`threads-materials/`](threads-materials/) | `Threads-materials.wcpk` | 同样的素材、音乐和 Motif（`weft-cosmos`、`weft-loom`、`weft-type`），时间线是空的，留给你的 agent 来剪。 |
 
-都在 [`agent-interact-v1` release](https://github.com/WeftCut/example-project/releases/tag/agent-interact-v1) 里。
+目录就是工程本身；每次发 release 时把它们打成 [`agent-interact-v1` release](https://github.com/WeftCut/example-project/releases/tag/agent-interact-v1) 里的 `.wcpk`。
 
 ## 打开方式
 
 - **在 WeftCut 里：** 帮助 → 示例项目：Threads…，或启动页新建/打开下方那行链接。app 会下载工程包、
   校验 SHA-256，再打开一份副本。选"让你的 agent 来剪"会附带分步引导：信任工程的 Motif、连接 agent、
   复制 prompt、看它剪、回复它留的 tack。
-- **手动：** 从 release 下载工程包，用 文件 → 打开。
+- **手动：** 从 release 下载工程包，或 clone 这个仓库，用 文件 → 打开 打开工程包或工程目录。
 
 工程里带有 Motif，Motif 会运行代码，所以 WeftCut 运行前会先问你。信任工程是用 WeftCut 工作的一部分：
 你的 agent 也会写 Motif。

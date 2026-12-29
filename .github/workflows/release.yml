@@ -1,0 +1,53 @@
+# Packs an example's project folders into .wcpk release assets when its tag is
+# pushed: `<example>-v<n>` (e.g. agent-interact-v1) packs the folders listed in
+# `<example>/packs.json`. WeftCut pins each asset's SHA-256, so a release is
+# made once and never replaced: a new cut is a new tag.
+name: release
+
+on:
+  push:
+    tags: ['*-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pack and verify
+        run: |
+          set -euo pipefail
+          example="${GITHUB_REF_NAME%-v*}"
+          test -f "$example/packs.json" || { echo "no $example/packs.json"; exit 1; }
+          app_version=$(jq -r .app_version "$example/packs.json")
+          mtime=$(git log -1 --format=%ct)
+          mkdir -p dist
+          jq -c '.packs[]' "$example/packs.json" | while read -r p; do
+            dir="$example/$(jq -r .dir <<<"$p")"
+            asset="dist/$(jq -r .asset <<<"$p")"
+            node tools/pack-wcpk.mjs "$dir" "$asset" --app-version "$app_version" --mtime "$mtime"
+            python3 tools/verify-wcpk.py "$dir" "$asset"
+          done
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          example="${GITHUB_REF_NAME%-v*}"
+          {
+            echo "Project packs for [\`$example/\`]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_REF_NAME/$example), packed from this tag."
+            echo
+            echo "Open one with File → Open in WeftCut, or let the app download it. Credits: [\`CREDITS.md\`]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/$example/CREDITS.md)."
+            echo
+            echo "| Asset | Bytes | SHA-256 |"
+            echo "| --- | --- | --- |"
+            for f in dist/*.wcpk; do
+              echo "| \`$(basename "$f")\` | $(stat -c %s "$f") | \`$(sha256sum "$f" | cut -d' ' -f1)\` |"
+            done
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/*.wcpk --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag

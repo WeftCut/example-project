@@ -1,8 +1,9 @@
 # WeftCut example projects
 
 Example projects for [WeftCut](https://weftcut.com) and the downloads the app
-fetches for them. Each example has its own folder; its project packs (`.wcpk`)
-are release assets, since they are too large for the repository.
+fetches for them. Each example has its own folder holding its project folders;
+pushing a tag `<example>-v<n>` packs them into `.wcpk` release assets
+(`.github/workflows/release.yml`, `tools/pack-wcpk.mjs`).
 
 <p align="center"><strong><a href="README.zh-CN.md">简体中文 →</a></strong></p>
 

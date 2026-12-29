@@ -1,0 +1,17 @@
+{
+  "name": "Weft Logo",
+  "size": [1920, 1080],
+  "default_duration_s": 5,
+  "max_duration_prop": "duration_s",
+  "graphic_role": "logo",
+  "fonts": [
+    { "family": "Inter", "file": "Inter-SemiBold.woff2", "weight": 600 }
+  ],
+  "props_schema": {
+    "duration_s": { "type": "number", "default": 5, "min": 4.4, "max": 20 },
+    "wordmark": { "type": "string", "default": "WeftCut", "max_length": 40 },
+    "color": { "type": "color", "default": "#6696E6" },
+    "frame_color": { "type": "color", "default": "#5B7196" },
+    "seed": { "type": "number", "default": 11, "min": 0, "max": 9999 }
+  }
+}

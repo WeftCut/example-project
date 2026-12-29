@@ -1,0 +1,100 @@
+{
+  "name": "Weft Credits",
+  "size": [
+    1920,
+    1080
+  ],
+  "default_duration_s": 12,
+  "max_duration_prop": "duration_s",
+  "graphic_role": "credit",
+  "fonts": [
+    {
+      "family": "Source Serif 4",
+      "file": "SourceSerif4-Regular-latin.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Source Serif 4",
+      "file": "SourceSerif4-Regular-latin-ext.woff2",
+      "weight": 400
+    },
+    {
+      "family": "IBM Plex Mono",
+      "file": "IBMPlexMono-Regular-latin.woff2",
+      "weight": 400
+    },
+    {
+      "family": "IBM Plex Mono",
+      "file": "IBMPlexMono-Regular-latin-ext.woff2",
+      "weight": 400
+    }
+  ],
+  "props_schema": {
+    "mode": {
+      "type": "enum",
+      "options": [
+        "auto",
+        "scroll",
+        "pages"
+      ],
+      "default": "auto"
+    },
+    "title": {
+      "type": "string",
+      "default": "THREADS",
+      "max_length": 80
+    },
+    "text": {
+      "type": "string",
+      "default": "Directed by = A human\nCut by = Claude Opus 5.5, in WeftCut\n\n# Music\nPrelude No. 2 in C minor, BWV 847 = J. S. Bach\nPrelude No. 1 in C major, BWV 846 = J. S. Bach\nPerformed by = Kimiko Ishizaka\n= ~ Open Well-Tempered Clavier · CC0\n\n# Footage\nEarth from the ISS = NASA Johnson Space Center\nBraided River in Tibet Redraws Its Channels = NASA Scientific Visualization Studio\n= Landsat USGS/NASA\nAurora Borealis over Spruce Woods, Manitoba = HachiBoy\n= ~ Wikimedia Commons · CC BY 4.0\nFagradalsfjall eruption 2021 = Peter Peter\n= ~ Wikimedia Commons · CC BY 3.0\nDiving Vøringsfossen waterfall by drone = Marius Arnesen\n= ~ Wikimedia Commons · CC BY 3.0\nLasers and the Milky Way = ESO / Daniele Gasparri\n= ~ CC BY 4.0\n\n# Motifs, made for this film\nweft-cosmos · weft-trace · weft-hud\nweft-loom · weft-logo · weft-credits\n\n~ All footage trimmed, scaled and colour-graded. No AI was used to alter any frame.\n~ No endorsement by NASA or ESO is implied.\n\n\n\nMade with WeftCut — weftcut.com",
+      "max_length": 12000,
+      "multiline": true
+    },
+    "duration_s": {
+      "type": "number",
+      "default": 12,
+      "min": 2,
+      "max": 600
+    },
+    "scroll_px_s": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 3000
+    },
+    "fade_s": {
+      "type": "number",
+      "default": 0.8,
+      "min": 0,
+      "max": 4
+    },
+    "scale": {
+      "type": "number",
+      "default": 1,
+      "min": 0.5,
+      "max": 2
+    },
+    "color": {
+      "type": "color",
+      "default": "#E6E9EF"
+    },
+    "role_color": {
+      "type": "color",
+      "default": "#8A93A6"
+    },
+    "heading_color": {
+      "type": "color",
+      "default": "#6696E6"
+    },
+    "background": {
+      "type": "color",
+      "default": "#000000"
+    },
+    "seed": {
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 9999
+    }
+  }
+}

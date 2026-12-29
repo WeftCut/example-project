@@ -9,12 +9,13 @@ shot into the WeftCut logo.
 
 ## Two projects
 
-| Pack | What it is |
-| --- | --- |
-| `Threads.wcpk` | The finished cut. Open it to watch, or take it apart. |
-| `Threads-materials.wcpk` | The same footage, music and Motifs (`weft-cosmos`, `weft-loom`, `weft-type`) on an empty timeline, for your agent to cut. |
+| Folder | Pack | What it is |
+| --- | --- | --- |
+| [`threads/`](threads/) | `Threads.wcpk` | The finished cut. Open it to watch, or take it apart. |
+| [`threads-materials/`](threads-materials/) | `Threads-materials.wcpk` | The same footage, music and Motifs (`weft-cosmos`, `weft-loom`, `weft-type`) on an empty timeline, for your agent to cut. |
 
-Both are in the [`agent-interact-v1` release](https://github.com/WeftCut/example-project/releases/tag/agent-interact-v1).
+The folders are the projects themselves; each release packs them into the
+`.wcpk` files of the [`agent-interact-v1` release](https://github.com/WeftCut/example-project/releases/tag/agent-interact-v1).
 
 ## Open it
 
@@ -23,7 +24,8 @@ Both are in the [`agent-interact-v1` release](https://github.com/WeftCut/example
   opens a copy. Choosing "Let your agent cut it" adds a walkthrough: trust the
   project's Motifs, connect your agent, copy the prompt, watch it cut, reply to
   its tack.
-- **By hand:** download a pack from the release and open it with File → Open.
+- **By hand:** download a pack from the release, or clone this repository, and
+  open the pack or the project folder with File → Open.
 
 The projects carry Motifs, which run code, so WeftCut asks before it runs them.
 Trusting the project is part of working with WeftCut: your agent will write
