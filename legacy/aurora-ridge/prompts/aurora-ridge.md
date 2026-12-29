@@ -1,6 +1,6 @@
-Before you paste this: replace every `<REPO>` with the absolute path of your clone
-of this repository (forward slashes are fine on Windows, e.g.
-`C:/Users/you/example-project`). Everything below the line is the prompt.
+Before you paste this: replace every `<REPO>` with the absolute path of the
+`legacy/aurora-ridge` folder in your clone of this repository (forward slashes
+are fine on Windows, e.g. `C:/Users/you/example-project/legacy/aurora-ridge`). Everything below the line is the prompt.
 
 ---
 
