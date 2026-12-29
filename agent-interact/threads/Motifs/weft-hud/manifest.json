@@ -1,0 +1,174 @@
+{
+  "name": "Weft HUD",
+  "size": [
+    1920,
+    1080
+  ],
+  "default_duration_s": 6,
+  "max_duration_prop": "duration_s",
+  "graphic_role": "callout",
+  "fonts": [
+    {
+      "family": "Source Serif 4",
+      "file": "SourceSerif4-Regular.woff2",
+      "weight": 400
+    },
+    {
+      "family": "IBM Plex Mono",
+      "file": "IBMPlexMono-Light.woff2",
+      "weight": 300
+    },
+    {
+      "family": "IBM Plex Mono",
+      "file": "IBMPlexMono-Regular.woff2",
+      "weight": 400
+    },
+    {
+      "family": "Inter",
+      "file": "Inter-Medium.woff2",
+      "weight": 500
+    }
+  ],
+  "props_schema": {
+    "kind": {
+      "type": "enum",
+      "options": [
+        "prompt",
+        "callout",
+        "tack",
+        "strip",
+        "title"
+      ],
+      "default": "prompt"
+    },
+    "duration_s": {
+      "type": "number",
+      "default": 6,
+      "min": 1,
+      "max": 60
+    },
+    "text": {
+      "type": "string",
+      "default": "Open on the stars. Bach, C minor. End on a loom — and on us.",
+      "max_length": 280,
+      "multiline": true
+    },
+    "sub": {
+      "type": "string",
+      "default": "",
+      "max_length": 160
+    },
+    "label": {
+      "type": "string",
+      "default": "YOU",
+      "max_length": 24
+    },
+    "agent_label": {
+      "type": "string",
+      "default": "AGENT",
+      "max_length": 24
+    },
+    "anchor": {
+      "type": "enum",
+      "options": [
+        "bottom-left",
+        "top-left",
+        "center",
+        "lower-third"
+      ],
+      "default": "bottom-left"
+    },
+    "at": {
+      "type": "string",
+      "default": "0.6,0.4",
+      "max_length": 24
+    },
+    "track_to": {
+      "type": "string",
+      "default": "",
+      "max_length": 24
+    },
+    "side": {
+      "type": "enum",
+      "options": [
+        "auto",
+        "up-right",
+        "up-left",
+        "down-right",
+        "down-left"
+      ],
+      "default": "auto"
+    },
+    "reply": {
+      "type": "string",
+      "default": "",
+      "max_length": 160,
+      "multiline": true
+    },
+    "reply_at": {
+      "type": "number",
+      "default": 1.8,
+      "min": 0,
+      "max": 60
+    },
+    "resolve": {
+      "type": "string",
+      "default": "",
+      "max_length": 80
+    },
+    "resolve_at": {
+      "type": "number",
+      "default": 3.4,
+      "min": 0,
+      "max": 60
+    },
+    "cuts": {
+      "type": "string",
+      "default": "0,1.2,2.4,3.6,4.8",
+      "max_length": 400
+    },
+    "names": {
+      "type": "string",
+      "default": "limb;aurora;river;falls;loom",
+      "max_length": 400
+    },
+    "cps": {
+      "type": "number",
+      "default": 22,
+      "min": 4,
+      "max": 80
+    },
+    "seed": {
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 9999
+    },
+    "color": {
+      "type": "color",
+      "default": "#6696E6"
+    },
+    "warm": {
+      "type": "color",
+      "default": "#EDE6DA"
+    },
+    "scale": {
+      "type": "number",
+      "default": 1,
+      "min": 0.4,
+      "max": 3
+    },
+    "fade_s": {
+      "type": "number",
+      "default": 0.4,
+      "min": 0,
+      "max": 4
+    },
+    "scrim": {
+      "type": "number",
+      "default": 0.35,
+      "min": 0,
+      "max": 1
+    }
+  }
+}

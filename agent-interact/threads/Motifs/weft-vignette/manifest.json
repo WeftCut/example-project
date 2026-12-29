@@ -1,0 +1,2 @@
+{"name": "Weft Vignette", "size": [1920, 1080], "default_duration_s": 10, "content_duration_s": 0.1, "graphic_role": "plate",
+ "props_schema": {"angle_deg": {"type": "number", "default": 36, "min": 0, "max": 89}}}

@@ -1,0 +1,7 @@
+# This machine's files: WeftCut rebuilds or keeps them for this machine alone.
+/Cache/
+/Backups/
+/Logs/
+/output/
+/project.pre-v*.json
+*.tmp

@@ -1,0 +1,559 @@
+{
+  "schema_version": 8,
+  "project_id": "01a2c08e-a0c6-7353-a3a0-5eb01a9433e5",
+  "metadata": {
+    "name": "Threads materials",
+    "created_at": "2026-12-29T06:48:22.470Z",
+    "modified_at": "2026-12-29T06:48:42.751Z",
+    "description": null
+  },
+  "compositions": {
+    "01a2c08e-a0c6-718f-95ab-25188e826a5e": {
+      "id": "01a2c08e-a0c6-718f-95ab-25188e826a5e",
+      "label": null,
+      "ordinal": 0,
+      "width": 1920,
+      "height": 1080,
+      "fps": {
+        "num": 30,
+        "den": 1
+      },
+      "sample_rate": 48000,
+      "channels": 2,
+      "color_space": "Bt709",
+      "background": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 255
+      },
+      "duration_us": 0,
+      "duration_pinned": false,
+      "tracks": [
+        {
+          "id": "01a2c08e-a0c6-75fe-bc9e-3f97953cfbfb",
+          "label": null,
+          "enabled": true,
+          "locked": false,
+          "muted": false,
+          "solo": false,
+          "removable": false,
+          "role": "ARoll",
+          "transient": false,
+          "height_px": 64,
+          "layers": []
+        },
+        {
+          "id": "01a2c08e-a0c6-7f81-87de-20b7470c5912",
+          "label": null,
+          "enabled": true,
+          "locked": false,
+          "muted": false,
+          "solo": false,
+          "removable": false,
+          "role": "BRoll",
+          "transient": false,
+          "height_px": 64,
+          "layers": []
+        }
+      ],
+      "markers": [],
+      "transitions": [],
+      "links": []
+    }
+  },
+  "root_id": "01a2c08e-a0c6-718f-95ab-25188e826a5e",
+  "next_group_ordinal": 1,
+  "media_pool": {
+    "3eceaace-2b80-4bcf-aed9-6ec121a97dfb": {
+      "id": "3eceaace-2b80-4bcf-aed9-6ec121a97dfb",
+      "label": "aurora-over-spruce-forest.mp4",
+      "path_rel": "Media/aurora-over-spruce-forest.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 7000000,
+        "start_pts_us": 0,
+        "container_duration_us": 7000000,
+        "video": {
+          "width": 1630,
+          "height": 1080,
+          "fps_num": 25,
+          "fps_den": 1,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 0,
+          "nb_frames": 175,
+          "color_matrix": null,
+          "color_range": null,
+          "color_primaries": null,
+          "color_transfer": null
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "acc8ff97629eda3eeecdfda745f2d2ca9db3be946b113ff1421de8c9affcd779",
+      "file_size": 6126300,
+      "file_mtime": 1798526903,
+      "imported_at": "2026-12-29T06:48:23.750639200Z"
+    },
+    "b61af667-0c08-499a-b52f-0cf988718288": {
+      "id": "b61af667-0c08-499a-b52f-0cf988718288",
+      "label": "braided-river-landsat-timelapse.mp4",
+      "path_rel": "Media/braided-river-landsat-timelapse.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 9000000,
+        "start_pts_us": 0,
+        "container_duration_us": 9000000,
+        "video": {
+          "width": 1920,
+          "height": 1080,
+          "fps_num": 30,
+          "fps_den": 1,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 0,
+          "nb_frames": 270,
+          "color_matrix": null,
+          "color_range": null,
+          "color_primaries": null,
+          "color_transfer": null
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "e43871d839682905083b0d7050fc50c06a451092cdeae1ef83edda9b65a6575b",
+      "file_size": 9656872,
+      "file_mtime": 1798526904,
+      "imported_at": "2026-12-29T06:48:23.990297100Z"
+    },
+    "7e4fd22a-93e7-498b-a01e-cc5a7d321f67": {
+      "id": "7e4fd22a-93e7-498b-a01e-cc5a7d321f67",
+      "label": "iss-city-grid-night.mp4",
+      "path_rel": "Media/iss-city-grid-night.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 9976633,
+        "start_pts_us": 33000,
+        "container_duration_us": 9976633,
+        "video": {
+          "width": 1920,
+          "height": 1280,
+          "fps_num": 30000,
+          "fps_den": 1001,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 33000,
+          "nb_frames": 299,
+          "color_matrix": "bt709",
+          "color_range": "tv",
+          "color_primaries": "bt709",
+          "color_transfer": "bt709"
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "14388ed2e4d68cc42663a186a902e9d79eb6f415232cc50d7e4bbed5e0d61377",
+      "file_size": 20007410,
+      "file_mtime": 1798526904,
+      "imported_at": "2026-12-29T06:48:24.361012500Z"
+    },
+    "1c8aaa92-c1ef-4e85-80a0-4785152b7fdc": {
+      "id": "1c8aaa92-c1ef-4e85-80a0-4785152b7fdc",
+      "label": "iss-desert-braided-river-day.mp4",
+      "path_rel": "Media/iss-desert-braided-river-day.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 9976633,
+        "start_pts_us": 33000,
+        "container_duration_us": 9976633,
+        "video": {
+          "width": 1920,
+          "height": 1080,
+          "fps_num": 30000,
+          "fps_den": 1001,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 33000,
+          "nb_frames": 299,
+          "color_matrix": null,
+          "color_range": null,
+          "color_primaries": null,
+          "color_transfer": null
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "6ffb09f69460b4d98d6b9064343620aa2e4c83173f60f595022522334631efa7",
+      "file_size": 7985051,
+      "file_mtime": 1798526904,
+      "imported_at": "2026-12-29T06:48:24.676737500Z"
+    },
+    "78ebac8e-302b-42d7-b3d0-aa29b5313129": {
+      "id": "78ebac8e-302b-42d7-b3d0-aa29b5313129",
+      "label": "iss-earth-limb-aurora.mp4",
+      "path_rel": "Media/iss-earth-limb-aurora.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 9000000,
+        "start_pts_us": 0,
+        "container_duration_us": 9000000,
+        "video": {
+          "width": 1920,
+          "height": 1080,
+          "fps_num": 30,
+          "fps_den": 1,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 0,
+          "nb_frames": 270,
+          "color_matrix": "bt470bg",
+          "color_range": "tv",
+          "color_primaries": null,
+          "color_transfer": null
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "e1f2e27b58b04ad7fc920151cd64b71e970175843b7e9b5273e803d409fca52d",
+      "file_size": 4186846,
+      "file_mtime": 1798526904,
+      "imported_at": "2026-12-29T06:48:24.952409600Z"
+    },
+    "2032461d-781b-41fb-b348-9e40f81381bf": {
+      "id": "2032461d-781b-41fb-b348-9e40f81381bf",
+      "label": "iss-night-coast-city-lights.mp4",
+      "path_rel": "Media/iss-night-coast-city-lights.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 9009000,
+        "start_pts_us": 0,
+        "container_duration_us": 9009000,
+        "video": {
+          "width": 1920,
+          "height": 1280,
+          "fps_num": 30000,
+          "fps_den": 1001,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 0,
+          "nb_frames": 270,
+          "color_matrix": "bt709",
+          "color_range": "tv",
+          "color_primaries": "bt709",
+          "color_transfer": "bt709"
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "5811fcba71c98e4602536270ac54c7d619d1a65c8f29d730067e7e87f6ce2df1",
+      "file_size": 45093613,
+      "file_mtime": 1798526905,
+      "imported_at": "2026-12-29T06:48:25.158070600Z"
+    },
+    "91b67849-0cde-4743-940e-890b7cdc3bce": {
+      "id": "91b67849-0cde-4743-940e-890b7cdc3bce",
+      "label": "iss-nile-delta-night.mp4",
+      "path_rel": "Media/iss-nile-delta-night.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 10010000,
+        "start_pts_us": 0,
+        "container_duration_us": 10010000,
+        "video": {
+          "width": 1920,
+          "height": 1280,
+          "fps_num": 30000,
+          "fps_den": 1001,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 0,
+          "nb_frames": 300,
+          "color_matrix": "bt709",
+          "color_range": "tv",
+          "color_primaries": "bt709",
+          "color_transfer": "bt709"
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "0eb2575c708200b23b91822d471f144b13ca64a662bdcf2c76caf57eea683ae0",
+      "file_size": 42945627,
+      "file_mtime": 1798526905,
+      "imported_at": "2026-12-29T06:48:25.657979100Z"
+    },
+    "b0ccaf32-2d45-4b7b-afe2-3509e964c7a6": {
+      "id": "b0ccaf32-2d45-4b7b-afe2-3509e964c7a6",
+      "label": "lava-river-drone.mp4",
+      "path_rel": "Media/lava-river-drone.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 6006000,
+        "start_pts_us": 0,
+        "container_duration_us": 6006000,
+        "video": {
+          "width": 1920,
+          "height": 1080,
+          "fps_num": 30000,
+          "fps_den": 1001,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 0,
+          "nb_frames": 180,
+          "color_matrix": "bt709",
+          "color_range": "tv",
+          "color_primaries": "bt709",
+          "color_transfer": "bt709"
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "2a52ad8f0ea0024aaf04a577ca923c2ed07baffb241bad26d9920c292ec10905",
+      "file_size": 7396662,
+      "file_mtime": 1798526906,
+      "imported_at": "2026-12-29T06:48:26.116822400Z"
+    },
+    "e39687a9-937f-4e61-afe8-ff55e70cedc9": {
+      "id": "e39687a9-937f-4e61-afe8-ff55e70cedc9",
+      "label": "lava-veins-topdown.mp4",
+      "path_rel": "Media/lava-veins-topdown.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 6006000,
+        "start_pts_us": 0,
+        "container_duration_us": 6006000,
+        "video": {
+          "width": 1920,
+          "height": 1080,
+          "fps_num": 30000,
+          "fps_den": 1001,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 0,
+          "nb_frames": 180,
+          "color_matrix": "bt709",
+          "color_range": "tv",
+          "color_primaries": "bt709",
+          "color_transfer": "bt709"
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "69d34a7b41d2433ea9d4393c4148c0040ee8a767446dd97e4590e0a5de230d9c",
+      "file_size": 8596006,
+      "file_mtime": 1798526906,
+      "imported_at": "2026-12-29T06:48:26.470371500Z"
+    },
+    "62696037-c3c3-4cfe-bf84-4cbfd323103e": {
+      "id": "62696037-c3c3-4cfe-bf84-4cbfd323103e",
+      "label": "observatory-person-milky-way.jpg",
+      "path_rel": "Media/observatory-person-milky-way.jpg",
+      "kind": "Image",
+      "metadata": {
+        "duration_us": 40000,
+        "start_pts_us": 0,
+        "container_duration_us": 40000,
+        "video": {
+          "width": 6048,
+          "height": 4024,
+          "fps_num": 25,
+          "fps_den": 1,
+          "codec": "mjpeg",
+          "pix_fmt": "yuvj444p",
+          "start_pts_us": 0,
+          "nb_frames": null,
+          "color_matrix": "bt470bg",
+          "color_range": "pc",
+          "color_primaries": null,
+          "color_transfer": null
+        },
+        "audio": null,
+        "container_format": "image2"
+      },
+      "decode_route": {
+        "route": "bypass"
+      },
+      "file_hash_blake3": "92a101d6e2f1e48bcbca62383a8ed6ef7e1ee67d7b8fdc0015d7091f75f51542",
+      "file_size": 6696172,
+      "file_mtime": 1798526906,
+      "imported_at": "2026-12-29T06:48:26.831490100Z"
+    },
+    "27f2fdf7-7827-42cf-bc84-426d76760d6d": {
+      "id": "27f2fdf7-7827-42cf-bc84-426d76760d6d",
+      "label": "waterfall-drone.mp4",
+      "path_rel": "Media/waterfall-drone.mp4",
+      "kind": "Video",
+      "metadata": {
+        "duration_us": 11000000,
+        "start_pts_us": 20000,
+        "container_duration_us": 11000000,
+        "video": {
+          "width": 1920,
+          "height": 1080,
+          "fps_num": 50,
+          "fps_den": 1,
+          "codec": "h264",
+          "pix_fmt": "yuv420p",
+          "start_pts_us": 20000,
+          "nb_frames": 550,
+          "color_matrix": null,
+          "color_range": null,
+          "color_primaries": null,
+          "color_transfer": null
+        },
+        "audio": null,
+        "container_format": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "decode_route": {
+        "route": "direct-export"
+      },
+      "file_hash_blake3": "9b59fcccbd856a657746d4c152ba5878f4db5c67b72c1616bdf9c2bb439572a3",
+      "file_size": 23400922,
+      "file_mtime": 1798526907,
+      "imported_at": "2026-12-29T06:48:26.970803800Z"
+    },
+    "4b5c1d57-a1bf-49e9-9005-03b1a15d9000": {
+      "id": "4b5c1d57-a1bf-49e9-9005-03b1a15d9000",
+      "label": "bach-bwv846-prelude-c-major-ishizaka.ogg",
+      "path_rel": "Media/bach-bwv846-prelude-c-major-ishizaka.ogg",
+      "kind": "Audio",
+      "metadata": {
+        "duration_us": 162920000,
+        "start_pts_us": 0,
+        "container_duration_us": 162920000,
+        "video": null,
+        "audio": {
+          "sample_rate": 96000,
+          "channels": 2,
+          "codec": "vorbis",
+          "start_pts_us": 0
+        },
+        "container_format": "ogg"
+      },
+      "decode_route": {
+        "route": "bypass"
+      },
+      "file_hash_blake3": "636eef29d467cdcf7521c752dd37370f0ccac65dac88b708281a0f4a04dfe369",
+      "file_size": 3574637,
+      "file_mtime": 1798526907,
+      "imported_at": "2026-12-29T06:48:27.375003Z"
+    },
+    "160437db-df85-490c-b1b4-6cc0b8b53130": {
+      "id": "160437db-df85-490c-b1b4-6cc0b8b53130",
+      "label": "bach-bwv847-prelude-c-minor-ishizaka.ogg",
+      "path_rel": "Media/bach-bwv847-prelude-c-minor-ishizaka.ogg",
+      "kind": "Audio",
+      "metadata": {
+        "duration_us": 107293333,
+        "start_pts_us": 0,
+        "container_duration_us": 107293333,
+        "video": null,
+        "audio": {
+          "sample_rate": 96000,
+          "channels": 2,
+          "codec": "vorbis",
+          "start_pts_us": 0
+        },
+        "container_format": "ogg"
+      },
+      "decode_route": {
+        "route": "bypass"
+      },
+      "file_hash_blake3": "37fe28be43aac820f24d230f5911d7e75b1b4508ce2b3eef548d0599c51d0834",
+      "file_size": 2429868,
+      "file_mtime": 1798526908,
+      "imported_at": "2026-12-29T06:48:28.311984400Z"
+    },
+    "3df8b954-d930-408e-9777-74c28b73b310": {
+      "id": "3df8b954-d930-408e-9777-74c28b73b310",
+      "label": "weftcut-icon.png",
+      "path_rel": "Media/weftcut-icon.png",
+      "kind": "Image",
+      "metadata": {
+        "duration_us": null,
+        "start_pts_us": null,
+        "container_duration_us": null,
+        "video": {
+          "width": 2048,
+          "height": 2048,
+          "fps_num": 25,
+          "fps_den": 1,
+          "codec": "png",
+          "pix_fmt": "rgba",
+          "start_pts_us": null,
+          "nb_frames": null,
+          "color_matrix": "gbr",
+          "color_range": "pc",
+          "color_primaries": null,
+          "color_transfer": null
+        },
+        "audio": null,
+        "container_format": "png_pipe"
+      },
+      "decode_route": {
+        "route": "bypass"
+      },
+      "file_hash_blake3": "88a182213dd299d4b579988775705bc6de889698727a2587bca0357223651126",
+      "file_size": 187777,
+      "file_mtime": 1798526909,
+      "imported_at": "2026-12-29T06:48:29.111081200Z"
+    }
+  },
+  "audio_roles": {},
+  "settings": {
+    "preview_width": 1280,
+    "preview_height": 720,
+    "autosave_interval_secs": 60,
+    "history_capacity": 200,
+    "auto_pair_audio_on_import": true,
+    "prefer_proxies": false,
+    "proxy_overrides": {},
+    "shot_review": null,
+    "pause_review": null,
+    "excluded_fonts": []
+  },
+  "motifs": {
+    "weft-cosmos": {
+      "uid": "7798d187-cd1e-4c0d-b971-bbe4beba5dd7",
+      "revision": "49659d97a5b55ba46c18a416c248fa6f268bd6a4c6261ad9cb36ab3596c951c0",
+      "from": null
+    },
+    "weft-loom": {
+      "uid": "ff341ac4-a8eb-4330-9615-e2ef2722aa3e",
+      "revision": "d260c30b4166cf0a9f414b5db8645ad2cd6980b345d06c5ee9345a864b7dbc35",
+      "from": null
+    },
+    "weft-type": {
+      "uid": "38c1bc61-9223-405e-afc2-d61a73039f20",
+      "revision": "9aa8eb11f02de645612c6330ec4d2669dae0ab3b72816dc14d295790bda0bb3e",
+      "from": null
+    }
+  }
+}

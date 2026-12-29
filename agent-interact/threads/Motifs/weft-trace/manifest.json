@@ -1,0 +1,25 @@
+{
+  "name": "Weft Trace",
+  "size": [1920, 1080],
+  "default_duration_s": 4,
+  "max_duration_prop": "duration_s",
+  "graphic_role": "illustration",
+  "props_schema": {
+    "duration_s": { "type": "number", "default": 4, "min": 0.5, "max": 30 },
+    "path": { "type": "string", "default": "0,0.70 0.30,0.52 0.62,0.58 1,0.36", "max_length": 200 },
+    "path_end": { "type": "string", "default": "", "max_length": 200 },
+    "mode": { "type": "enum", "options": ["pass", "draw", "hold"], "default": "pass" },
+    "draw_s": { "type": "number", "default": 1.8, "min": 0.2, "max": 30 },
+    "length": { "type": "number", "default": 0.6, "min": 0.1, "max": 1.5 },
+    "fade_s": { "type": "number", "default": 0.4, "min": 0, "max": 5 },
+    "style": { "type": "enum", "options": ["smooth", "circuit"], "default": "smooth" },
+    "lanes": { "type": "number", "default": 1, "min": 1, "max": 3 },
+    "lane_gap_px": { "type": "number", "default": 14, "min": 4, "max": 80 },
+    "ticks": { "type": "number", "default": 0, "min": 0, "max": 60 },
+    "beats": { "type": "string", "default": "", "max_length": 200 },
+    "core_px": { "type": "number", "default": 1.6, "min": 1, "max": 4 },
+    "glow": { "type": "number", "default": 1, "min": 0, "max": 2 },
+    "color": { "type": "color", "default": "#6696E6" },
+    "seed": { "type": "number", "default": 11, "min": 0, "max": 9999 }
+  }
+}

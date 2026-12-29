@@ -1,0 +1,28 @@
+{
+  "name": "Weft Loom",
+  "size": [1920, 1080],
+  "default_duration_s": 7.2,
+  "max_duration_prop": "duration_s",
+  "graphic_role": "illustration",
+  "fonts": [
+    { "family": "Cormorant Garamond", "file": "CormorantGaramond-Light.woff2", "weight": 300 },
+    { "family": "Cormorant Garamond", "file": "CormorantGaramond-LightItalic.woff2", "weight": 300, "style": "italic" },
+    { "family": "JetBrains Mono", "file": "JetBrainsMono-Regular.woff2", "weight": 400 }
+  ],
+  "props_schema": {
+    "duration_s": { "type": "number", "default": 7.2, "min": 5, "max": 20 },
+    "beats": { "type": "string", "default": "0.6, 1.8, 3.0, 4.2", "max_length": 80 },
+    "rows": { "type": "number", "default": 6, "min": 2, "max": 10 },
+    "concurrency": { "type": "number", "default": 3, "min": 1, "max": 6 },
+    "pick_s": { "type": "number", "default": 0.08, "min": 0.02, "max": 0.6 },
+    "arrive_from": { "type": "string", "default": "left", "max_length": 24 },
+    "timeline_nod": { "type": "enum", "options": ["on", "off"], "default": "on" },
+    "title": { "type": "string", "default": "", "max_length": 40 },
+    "tagline": { "type": "string", "default": "", "max_length": 80 },
+    "warp": { "type": "color", "default": "#E8E2D4" },
+    "weft": { "type": "color", "default": "#6696E6" },
+    "slate": { "type": "color", "default": "#5B7196" },
+    "seed": { "type": "number", "default": 7, "min": 0, "max": 9999 },
+    "exit": { "type": "enum", "options": ["none", "fade"], "default": "none" }
+  }
+}

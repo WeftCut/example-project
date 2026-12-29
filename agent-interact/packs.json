@@ -1,0 +1,7 @@
+{
+  "app_version": "0.9.3",
+  "packs": [
+    { "dir": "threads", "asset": "Threads.wcpk" },
+    { "dir": "threads-materials", "asset": "Threads-materials.wcpk" }
+  ]
+}

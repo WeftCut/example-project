@@ -1,5 +1,5 @@
-粘贴之前：把所有 `<REPO>` 替换成你克隆这个仓库后的绝对路径（Windows 上用正斜杠也可以，
-例如 `C:/Users/you/example-project`）。分割线以下的全部内容就是提示词本体。
+粘贴之前：把所有 `<REPO>` 替换成你克隆这个仓库后 `legacy/aurora-ridge` 目录的绝对路径
+（Windows 上用正斜杠也可以，例如 `C:/Users/you/example-project/legacy/aurora-ridge`）。分割线以下的全部内容就是提示词本体。
 
 ---
 
